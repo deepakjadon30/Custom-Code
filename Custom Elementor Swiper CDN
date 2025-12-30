@@ -1,0 +1,18 @@
+
+// If Elementor Swiper is NOT loaded add custom cdn to pages
+add_action( 'wp_enqueue_scripts', function () {
+
+    // If Elementor Swiper is NOT loaded
+    if (
+        ! wp_style_is( 'swiper-css', 'enqueued' ) &&
+        ! wp_script_is( 'swiper-js', 'enqueued' )
+    ) {
+        wp_enqueue_style(
+            'custom-swiper-css', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css', [], '11.0.0'
+        );
+        wp_enqueue_script(
+            'custom-swiper-js', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', [], '11.0.0', true
+        );
+    }
+
+}, 20 );
